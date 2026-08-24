@@ -1,0 +1,102 @@
+{% extends "_layout.html" %}
+
+{% block title %}Acasa - Board Games by Ioana{% endblock %}
+
+{% block content %}
+
+<div class="text-center mb-4">
+    <h1>Bine ati venit la Board Games by Ioana!</h1>
+    <p class="lead">Cele mai tari board games, livrate la usa ta.</p>
+</div>
+
+{% set cat = request.args.get("cat", "") %}
+{% set sort = request.args.get("sort", "") %}
+
+<div class="mb-3 text-center">
+
+    <a class="category-pill {% if cat == '' %}active{% endif %}"
+       href="/?sort={{ sort }}">
+        Toate
+    </a>
+    <a class="category-pill {% if cat == 'strategy' %}active{% endif %}"
+       href="/?cat=strategy&sort={{ sort }}">
+        Strategy
+    </a>
+    <a class="category-pill {% if cat == 'family' %}active{% endif %}"
+       href="/?cat=family&sort={{ sort }}">
+        Family
+    </a>
+    <a class="category-pill {% if cat == 'party' %}active{% endif %}"
+       href="/?cat=party&sort={{ sort }}">
+        Party
+    </a>
+    <a class="category-pill {% if cat == 'co-op' %}active{% endif %}"
+       href="/?cat=co-op&sort={{ sort }}">
+        Co-op
+    </a>
+</div>
+
+<form method="GET" action="/" class="text-center mb-4">
+
+    {% if cat != "" %}
+        <input type="hidden" name="cat" value="{{ cat }}">
+    {% endif %}
+
+    <label>Sorteaza:</label>
+    <select name="sort" onchange="this.form.submit()">
+        <option value="" {% if sort == "" %}selected{% endif %}>
+            Fara sortare
+        </option>
+        <option value="price_asc" {% if sort == "price_asc" %}selected{% endif %}>
+            Pret crescator
+        </option>
+        <option value="price_desc" {% if sort == "price_desc" %}selected{% endif %}>
+            Pret descrescator
+        </option>
+    </select>
+    <button type="submit" class="btn btn-primary btn-sm">
+        Aplica
+    </button>
+
+</form>
+
+<div class="row">
+
+    {% for product in products %}
+
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+        <div class="card h-100 shadow-sm">
+            <a href="/product/{{ product.id }}">
+                <img src="/public/images/{{ product.image }}"
+                     class="card-img-top"
+                     alt="{{ product.name }}">
+            </a>
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">
+                    {{ product.name }}
+                </h5>
+                <p class="card-text small">
+                    {{ product.description }}
+                </p>
+                <p class="card-text">
+                    <strong>{{ "%.2f"|format(product.price) }} RON</strong>
+                </p>
+                <div class="d-flex gap-2 mt-auto">
+                    <a href="/product/{{ product.id }}"
+                       class="btn btn-outline-success w-50">
+                        Detalii
+                    </a>
+                    <a href="/cart/add-item?id={{ product.id }}"
+                       class="btn btn-primary w-50">
+                        In cos
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

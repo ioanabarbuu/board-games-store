@@ -1,0 +1,6 @@
+.venv
+__pycache__
+*.pyc
+.git
+*.zip
+submitted-data/*.json

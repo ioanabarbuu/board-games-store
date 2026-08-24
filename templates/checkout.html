@@ -1,0 +1,92 @@
+{% extends "_layout.html" %}
+
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+
+<h2>Finalizare comanda</h2>
+
+{% if items|length == 0 %}
+
+<div class="alert alert-warning">
+    Cosul este gol.
+    <br>
+    <a href="/">Inapoi la magazin</a>
+</div>
+
+{% else %}
+
+<h4>Produsele comandate</h4>
+
+<table class="table table-sm table-bordered">
+    <tr>
+        <th>Produs</th>
+        <th>Cantitate</th>
+        <th>Subtotal</th>
+    </tr>
+
+    {% for item in items %}
+    <tr>
+        <td>{{ item.name }}</td>
+        <td>{{ item.qty }}</td>
+        <td>{{ item.subtotal }} RON</td>
+    </tr>
+    {% endfor %}
+
+    <tr>
+        <td colspan="2">
+            <b>Total de plata</b>
+        </td>
+        <td>
+            <b>{{ total }} RON</b>
+        </td>
+    </tr>
+</table>
+
+
+<h4>Date pentru livrare</h4>
+
+<form method="POST" action="/checkout">
+
+    <div class="mb-3">
+        <label>Nume complet</label>
+        <input type="text" name="full_name" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Email</label>
+        <input type="email" name="email" class="form-control" required>
+    </div>
+
+      <div class="mb-3">
+        <label>Telefon</label>
+        <input type="text" name="phone" class="form-control" required>
+      </div>
+    <div class="mb-3">
+        <label>Adresa</label>
+        <textarea name="address" class="form-control" rows="3" required></textarea>
+    </div>
+
+    <p>Metoda de plata:</p>
+
+    <div>
+        <input type="radio" name="payment_method" value="card" checked>
+        Card bancar
+    </div>
+    <div>
+        <input type="radio" name="payment_method" value="bank_transfer">
+        Transfer bancar
+    </div>
+    <div>
+        <input type="radio" name="payment_method" value="cash">
+        Numerar la livrare
+    </div>
+    <br>
+    <button type="submit" class="btn btn-success">
+        Trimite comanda
+    </button>
+
+</form>
+
+{% endif %}
+
+{% endblock %}

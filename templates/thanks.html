@@ -1,0 +1,42 @@
+{% extends "_layout.html" %}
+
+{% block title %}Multumim! - Board Games by Ioana{% endblock %}
+
+{% block content %}
+
+<div class="card border-0 shadow-sm">
+  <div class="card-body">
+    <div class="alert alert-success mb-0">
+      <h2 class="h4 mb-2">Multumim pentru comanda, {{ order.full_name }}! </h2>
+      <p class="mb-1">Comanda ta a fost inregistrata cu succes.</p>
+      <p class="mb-0">Vei primi un email la <strong>{{ order.email }}</strong> cu detalii.</p>
+    </div>
+  </div>
+</div>
+
+<div class="mt-4">
+  <h4 class="mb-3">Rezumatul comenzii</h4>
+
+  <ul class="list-group mb-4">
+    <li class="list-group-item d-flex justify-content-between">
+      <span><strong>Total platit:</strong></span>
+      <span>{{ "%.2f"|format(order.total) }} RON</span>
+    </li>
+    <li class="list-group-item d-flex justify-content-between">
+      <span><strong>Metoda de plata:</strong></span>
+      <span>{{ order.payment_method }}</span>
+    </li>
+    <li class="list-group-item d-flex justify-content-between">
+      <span><strong>Adresa de livrare:</strong></span>
+      <span class="text-end">{{ order.address }}</span>
+    </li>
+    <li class="list-group-item d-flex justify-content-between">
+      <span><strong>Data:</strong></span>
+      <span>{{ order.date }}</span>
+    </li>
+  </ul>
+
+  <a href="/" class="btn btn-primary">Inapoi la magazin</a>
+</div>
+
+{% endblock %}

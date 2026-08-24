@@ -1,0 +1,75 @@
+{% extends "_layout.html" %}
+
+{% block title %}Cosul meu{% endblock %}
+
+{% block content %}
+
+<h2>Cosul meu</h2>
+
+{% if items|length == 0 %}
+
+<div class="alert alert-info">
+    Nu ai produse in cos.
+    <br>
+    <a href="/">Inapoi la magazin</a>
+</div>
+
+{% else %}
+
+<table class="table table-striped">
+    <tr>
+        <th>Imagine</th>
+        <th>Nume produs</th>
+        <th>Pret</th>
+        <th>Cantitate</th>
+        <th>Subtotal</th>
+        <th>Stergere</th>
+    </tr>
+
+    {% for item in items %}
+    <tr>
+        <td>
+            <img src="/public/images/{{ item.image }}" width="80">
+        </td>
+        <td>
+            {{ item.name }}
+        </td>
+        <td>
+            {{ item.price }} RON
+        </td>
+        <td>
+            {{ item.qty }}
+        </td>
+        <td>
+            {{ item.subtotal }} RON
+        </td>
+        <td>
+            <a class="btn btn-danger btn-sm" href="/cart/remove-item?id={{ item.id }}">
+                Sterge
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+
+    <tr>
+        <td colspan="4" class="text-end">
+            <b>Total:</b>
+        </td>
+        <td colspan="2">
+            <b>{{ total }} RON</b>
+        </td>
+    </tr>
+</table>
+
+<div class="text-end">
+    <a href="/" class="btn btn-secondary">
+        Continua cumparaturile
+    </a>
+    <a href="/checkout" class="btn btn-success">
+        Finalizeaza comanda
+    </a>
+</div>
+
+{% endif %}
+
+{% endblock %}
